@@ -18,7 +18,7 @@ let agenda = [
 
 // Página inicial
 app.get('/', (req, res) => {
-  res.send('Bem-vindo à API de Agenda Pessoal! Use /agenda para gerenciar seus itens.');
+  res.send('E aí, boas vindas ao meu trabalho da P1, é uma agenda galera.');
 });
 
 // Listar todos os itens da agenda
@@ -30,7 +30,7 @@ app.get('/agenda', (req, res) => {
 app.post('/agenda', (req, res) => {
   const { title, description } = req.body;
   if (!title) {
-    return res.status(400).json({ error: 'Título é obrigatório' });
+    return res.status(400).json({ error: 'Titulo é obrigatório' });
   }
   const newItem = {
     id: agenda.length + 1,
@@ -62,7 +62,7 @@ app.delete('/agenda/:id', (req, res) => {
   const { id } = req.params;
   const itemIndex = agenda.findIndex(i => i.id === parseInt(id));
   if (itemIndex === -1) {
-    return res.status(404).json({ error: 'Item não encontrado' });
+    return res.status(404).json({ error: 'Item nao encontrado' });
   }
   agenda.splice(itemIndex, 1);
   res.status(204).send();

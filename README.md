@@ -1,31 +1,109 @@
-# Personal Agenda API
+# API de Agenda Pessoal - Django REST
 
-Oi! Este é um projeto simples de uma API para gerenciar sua agenda pessoal. Feito com Node.js e Express, serve para criar, listar, atualizar e deletar itens da agenda. Tudo fica guardado na memória, então ao reiniciar o servidor, os itens somem. Já vem com alguns itens pré-carregados, como academia, almoço, reunião, dentista e basquete.
+Uma API REST para gerenciar itens de uma agenda pessoal, desenvolvida com Django e Django REST Framework.
 
-## Como usar
+## Tema do Sistema
 
-1. Primeiro, instale as dependências:
+**Agenda Pessoal** - Sistema para gerenciar compromissos e atividades do dia a dia como academia, almoço, reuniões, consultas dentárias e esportes.
+
+## Funcionalidades Esperadas
+
+- Listar todos os itens da agenda em formato JSON.
+- Filtrar itens por status (Pendente ou Concluído).
+- Acessar o painel administrativo (Django Admin) para gerenciar itens.
+- Visualizar informações detalhadas de cada item.
+
+## Dados Armazenados
+
+Cada item da agenda contém:
+- **Título**: Identificação do compromisso (CharField, até 200 caracteres).
+- **Descrição**: Detalhes adicionais (TextField, opcional).
+- **Categoria**: Tipo de compromisso com opções (CharField com choices):
+  - Academia
+  - Almoço
+  - Reunião
+  - Dentista
+  - Basquete
+- **Status**: Situação do item (CharField com choices):
+  - Pendente (padrão)
+  - Concluído
+- **Data de criação**: Timestamp automático.
+- **Data de atualização**: Timestamp automático.
+
+## Tecnologias Utilizadas
+
+- Django 6.0.3
+- Django REST Framework 3.17.1
+- SQLite
+- Python 3.13
+
+## Como Executar
+
+### Pré-requisitos
+- Python 3.8 ou superior
+
+### Instalação
+
+1. Navegue até o diretório do projeto:
+   ```bash
+   cd trabalho-p1-backend
    ```
-   npm install
+
+2. Crie um ambiente virtual:
+   ```bash
+   python -m venv venv
    ```
 
-2. Depois, rode o servidor:
+3. Ative o ambiente virtual:
+   - Windows: `venv\Scripts\activate.bat`
+   - Linux/macOS: `source venv/bin/activate`
+
+4. Instale as dependências:
+   ```bash
+   pip install -r requirements.txt
    ```
-   node index.js
+
+5. Execute as migrações:
+   ```bash
+   python manage.py migrate
    ```
 
-3. Abra o navegador e vá para `http://localhost:3000/`. Você verá uma mensagem de boas-vindas.
+6. Crie um superuser:
+   ```bash
+   python manage.py createsuperuser
+   ```
 
-## Rotas disponíveis
+7. Inicie o servidor:
+   ```bash
+   python manage.py runserver
+   ```
 
-- **GET /agenda**: Mostra todos os itens da agenda.
-- **POST /agenda**: Cria um novo item. Envie um JSON como `{"title": "Meu compromisso", "description": "Detalhes aqui"}`.
-- **PUT /agenda/:id**: Atualiza um item. Mude o título ou descrição enviando `{"title": "Novo título", "description": "Nova descrição"}`.
-- **DELETE /agenda/:id**: Apaga um item pelo ID.
+O servidor estará disponível em `http://127.0.0.1:8000/`.
 
-Use ferramentas como Postman ou até o terminal com curl para testar. Por exemplo:
+## Django Admin
+
+Acesse `http://127.0.0.1:8000/admin/` para gerenciar os itens da agenda.
+
+## Rotas da API
+
+### GET - Listar todos os itens
+**Endpoint**: `/api/agenda/`
+
+Retorna todos os itens em formato JSON usando o ORM do Django.
+
+```bash
+curl http://127.0.0.1:8000/api/agenda/
 ```
-curl http://localhost:3000/agenda
+
+### GET - Filtrar por status
+**Endpoint**: `/api/agenda/filtrada/?status=pendente`
+
+Filtra itens por status específico (pendente ou concluido).
+
+```bash
+curl "http://127.0.0.1:8000/api/agenda/filtrada/?status=pendente"
 ```
 
-É isso! Bem simples, né? Se quiser melhorar ou adicionar mais coisas, é só mexer no código.
+## Autor
+
+Desenvolvido como trabalho prático da Universidade de Vassouras.
