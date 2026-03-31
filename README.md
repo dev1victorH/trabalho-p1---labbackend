@@ -1,113 +1,122 @@
-# API de Agenda Pessoal - Django REST
+API DE AGENDA PESSOAL - DJANGO REST
 
 Uma API REST para gerenciar itens de uma agenda pessoal, desenvolvida com Django e Django REST Framework.
 
-## Tema do Sistema
+---
 
-**Agenda Pessoal** - Sistema para gerenciar compromissos e atividades do dia a dia como academia, almoço, reuniões, consultas dentárias e esportes.
+TEMA DO SISTEMA
 
-## Funcionalidades Esperadas
+Agenda Pessoal - Sistema para gerenciar compromissos e atividades do dia a dia como academia, almoço, reuniões, consultas dentárias e esportes.
 
-- Listar todos os itens da agenda em formato JSON.
-- Filtrar itens por status (Pendente ou Concluído).
-- Acessar o painel administrativo (Django Admin) para gerenciar itens.
-- Visualizar informações detalhadas de cada item.
+---
 
-## Dados Armazenados
+FUNCIONALIDADES ESPERADAS
+
+• Listar todos os itens da agenda em formato JSON.
+• Filtrar itens por status (Pendente ou Concluído).
+• Acessar o painel administrativo (Django Admin) para gerenciar itens.
+• Visualizar informações detalhadas de cada item.
+
+---
+
+DADOS ARMAZENADOS
 
 Cada item da agenda contém:
-- **Título**: Identificação do compromisso (CharField, até 200 caracteres).
-- **Descrição**: Detalhes adicionais (TextField, opcional).
-- **Categoria**: Tipo de compromisso com opções (CharField com choices):
+
+Título: Identificação do compromisso (CharField, até 200 caracteres).
+
+Descrição: Detalhes adicionais (TextField, opcional).
+
+Categoria: Tipo de compromisso com opções (CharField com choices)
   - Academia
   - Almoço
   - Reunião
   - Dentista
   - Basquete
-- **Status**: Situação do item (CharField com choices):
+
+Status: Situação do item (CharField com choices)
   - Pendente (padrão)
   - Concluído
-- **Data de criação**: Timestamp automático.
-- **Data de atualização**: Timestamp automático.
 
-## Tecnologias Utilizadas
+Data de criação: Timestamp automático.
 
-- Django 6.0.3
-- Django REST Framework 3.17.1
-- SQLite
-- Python 3.13
+Data de atualização: Timestamp automático.
 
-## Como Executar
+---
 
-### Pré-requisitos
-- Python 3.8 ou superior
+TECNOLOGIAS UTILIZADAS
 
-### Instalação
+Django 6.0.3
+Django REST Framework 3.17.1
+SQLite
+Python 3.13
+
+---
+
+COMO EXECUTAR
+
+Pré-requisitos:
+Python 3.8 ou superior
+
+Instalação:
 
 1. Navegue até o diretório do projeto:
-   ```bash
    cd trabalho-p1-backend
-   ```
 
 2. Crie um ambiente virtual:
-   ```bash
    python -m venv venv
-   ```
 
 3. Ative o ambiente virtual:
-   - Windows: `venv\Scripts\activate.bat`
-   - Linux/macOS: `source venv/bin/activate`
+   Windows: venv\Scripts\activate.bat
+   Linux/macOS: source venv/bin/activate
 
 4. Instale as dependências:
-   ```bash
    pip install -r requirements.txt
-   ```
 
 5. Execute as migrações:
-   ```bash
    python manage.py migrate
-   ```
 
 6. Crie um superuser:
-   ```bash
    python manage.py createsuperuser
-   ```
 
 7. Inicie o servidor:
-   ```bash
    python manage.py runserver
-   ```
 
-O servidor estará disponível em `http://127.0.0.1:8000/`.
+O servidor estará disponível em http://127.0.0.1:8000/
 
-## Django Admin
+---
 
-Acesse `http://127.0.0.1:8000/admin/` para gerenciar os itens da agenda.
+DJANGO ADMIN
 
-**Credenciais**:
-- **Usuário**: `admin`
-- **Senha**: `admin123`
+Acesse http://127.0.0.1:8000/admin/ para gerenciar os itens da agenda.
 
-## Rotas da API
+Credenciais:
+Usuário: admin
+Senha: admin123
 
-### GET - Listar todos os itens
-**Endpoint**: `/api/agenda/`
+---
+
+ROTAS DA API
+
+GET - Listar todos os itens
+
+Endpoint: /api/agenda/
 
 Retorna todos os itens em formato JSON usando o ORM do Django.
 
-```bash
 curl http://127.0.0.1:8000/api/agenda/
-```
 
-### GET - Filtrar por status
-**Endpoint**: `/api/agenda/filtrada/?status=pendente`
+
+GET - Filtrar por status
+
+Endpoint: /api/agenda/filtrada/?status=pendente
 
 Filtra itens por status específico (pendente ou concluido).
 
-```bash
 curl "http://127.0.0.1:8000/api/agenda/filtrada/?status=pendente"
-```
 
-## Autor
+---
+
+AUTOR
 
 Desenvolvido como trabalho prático da Universidade de Vassouras.
