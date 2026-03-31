@@ -84,6 +84,10 @@ O servidor estará disponível em `http://127.0.0.1:8000/`.
 
 Acesse `http://127.0.0.1:8000/admin/` para gerenciar os itens da agenda.
 
+**Credenciais**:
+- **Usuário**: `admin`
+- **Senha**: `admin123`
+
 ## Rotas da API
 
 ### GET - Listar todos os itens
